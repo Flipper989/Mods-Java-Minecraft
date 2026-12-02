@@ -26,7 +26,13 @@ if(Targetrabbit.getPersistentData().hasUUID("SimpleRabbitOwner")){
 //Logic Owner.
 UUID OwnerID = Targetrabbit.getPersistentData().getUUID("SimpleRabbitOwner");
 if(OwnerID.equals(player.getUUID())){
-//...
+    boolean sitting = Targetrabbit.getPersistentData().getBoolean("IsSitting");
+    boolean nextState = !sitting;
+    Targetrabbit.getPersistentData().putBoolean("IsSitting", nextState);
+
+    if(nextState){
+        Targetrabbit.getNavigation().stop();
+    }
 return;
 
 }else{
